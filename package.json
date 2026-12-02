@@ -1,0 +1,36 @@
+{
+  "name": "@opencue/medusa-mpl",
+  "version": "0.1.0",
+  "description": "MPL / Magyar Posta fulfillment provider for Medusa v2",
+  "license": "MIT",
+  "author": "opencue",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@medusajs/framework": ">=2.0.0",
+    "@medusajs/types": ">=2.0.0"
+  },
+  "devDependencies": {
+    "@medusajs/framework": "^2.13.4",
+    "@medusajs/types": "^2.13.4",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.8.3",
+    "vitest": "^2.1.0"
+  }
+}
