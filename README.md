@@ -198,3 +198,12 @@ export { GET } from "@opencue/medusa-mpl"  // GET = getPostapontHandler
 ```
 
 A lista forrása: Magyar Posta PartnerExtra XML feed (nyilvános, bejelentkezés nélkül). A plugin 15 percig gyorsítótárazza, 24 óráig kiszolgálja a régi adatokat ha az upstream nem elérhető. Az `isPostPoint="0"` rekordok automatikusan kiszűrésre kerülnek.
+
+## Star History
+
+<a href="https://github.com/opencue/medusa-mpl/stargazers">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=opencue/medusa-mpl&amp;type=Date&amp;theme=dark">
+    <img alt="GitHub Star History for opencue/medusa-mpl" src="https://api.star-history.com/svg?repos=opencue/medusa-mpl&amp;type=Date">
+  </picture>
+</a>
