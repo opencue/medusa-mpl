@@ -29,11 +29,11 @@ npm ci
 npm run build
 npm pack --ignore-scripts
 
-# In your Medusa backend
-npm install /path/to/medusa-mpl/opencue-medusa-mpl-0.1.0.tgz
+# In your Medusa backend; copy the tarball to vendor/ first
+npm install ./vendor/opencue-medusa-mpl-0.1.0.tgz
 ```
 
-If the version changes, use the filename printed by `npm pack`. Keep the tarball available to your deployment or publish it to your own registry for CI.
+If the version changes, use the filename printed by `npm pack`. Make the tarball available under `vendor/` before your CI installs dependencies, or publish the package to your own registry instead.
 
 ## Configuration
 
