@@ -18,13 +18,22 @@ Medusa v2 fulfillment provider for **MPL / Magyar Posta** (Hungary) — home del
 
 ## Installation
 
+The `@opencue/medusa-mpl` package is not published to the public npm registry. Build it from this repository and install the generated tarball.
+Use Node.js 22 for the build.
+
 ```bash
-npm install @opencue/medusa-mpl
-# or
-yarn add @opencue/medusa-mpl
-# or
-pnpm add @opencue/medusa-mpl
+# Outside your Medusa project
+git clone https://github.com/opencue/medusa-mpl.git
+cd medusa-mpl
+npm ci
+npm run build
+npm pack --ignore-scripts
+
+# In your Medusa backend; copy the tarball to vendor/ first
+npm install ./vendor/opencue-medusa-mpl-0.1.0.tgz
 ```
+
+If the version changes, use the filename printed by `npm pack`. Make the tarball available under `vendor/` before your CI installs dependencies, or publish the package to your own registry instead.
 
 ## Configuration
 
@@ -111,9 +120,9 @@ MPL_WEIGHT_TIERS='[{"max_kg":5,"amount":1200},{"max_kg":20,"amount":2500},{"max_
 
 ## autoCreate safety gate
 
-By default (`MPL_AUTO_CREATE=false`) the provider builds and logs the shipment payload but does **not** call the MPL API. No shipments are created, no costs are incurred.
+Keep `MPL_AUTO_CREATE=false` for the first local check. The provider logs that shipment creation was skipped; it does not submit the shipment or attempt a cancellation.
 
-Set `MPL_AUTO_CREATE=true` only in production after verifying your credentials and address data.
+To test actual shipment requests in staging, set both `MPL_BASE_URL` and `MPL_TOKEN_URL` to the sandbox endpoints, use sandbox credentials from the [Magyar Posta developer portal](https://devportal.posta.hu), and only then enable `MPL_AUTO_CREATE`.
 
 The same gate controls cancellation.
 
@@ -132,9 +141,7 @@ The same gate controls cancellation.
 
 ### Telepítés
 
-```bash
-npm install @opencue/medusa-mpl
-```
+Kövesse a [forrásból telepítés lépéseit](#installation), majd a létrehozott `.tgz` fájlt telepítse a Medusa backendbe.
 
 ### Beállítás (`medusa-config.ts`)
 
@@ -165,7 +172,7 @@ modules: [
 
 ### autoCreate biztonsági kapu
 
-Alapértelmezés szerint (`MPL_AUTO_CREATE=false`) a provider összeállítja és naplózza a feladási adatokat, de **nem hívja meg az MPL API-t**. Élesítés előtt ellenőrizd a hitelesítő adatokat, majd állítsd `true`-ra éles környezetben.
+Alapértelmezés szerint (`MPL_AUTO_CREATE=false`) a szolgáltató nem küldi be a feladást és nem töröl küldeményt. Tesztfeladáshoz a `MPL_BASE_URL` és a `MPL_TOKEN_URL` is a tesztkörnyezetre mutasson, és használjon külön teszthitelesítést.
 
 ### Súlysáv árazás
 

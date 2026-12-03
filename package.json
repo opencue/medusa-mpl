@@ -9,9 +9,11 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
-    }
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./routes/lockers": "./dist/routes/lockers.js",
+    "./routes/postapont": "./dist/routes/postapont.js"
   },
   "files": [
     "dist"
