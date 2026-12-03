@@ -201,7 +201,7 @@ A lista forrása: Magyar Posta PartnerExtra XML feed (nyilvános, bejelentkezés
 
 ## Star History
 
-<a href="https://github.com/opencue/medusa-mpl/stargazers">
+<a href="https://www.star-history.com/?repos=opencue%2Fmedusa-mpl&amp;type=date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=opencue/medusa-mpl&amp;type=Date&amp;theme=dark">
     <img alt="GitHub Star History for opencue/medusa-mpl" src="https://api.star-history.com/svg?repos=opencue/medusa-mpl&amp;type=Date">
